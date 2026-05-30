@@ -1,0 +1,476 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap');
+:root{
+--l0:#faf8ff;--l1:#f0ebff;--l2:#ddd0ff;--l3:#c4aeff;--l4:#a07ee0;--l5:#7c52c4;--l6:#5a3498;--l7:#3b1f6e;
+--r2:#ffd6ec;--r4:#e8609a;--r6:#a83268;
+--g1:#e8f5e9;--g4:#56a85a;--g6:#2d6e30;
+--e1:#fff3e0;--e4:#f0a030;--e6:#a05e00;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif}
+.W{color:var(--color-text-primary);padding-bottom:3rem}
+
+.hero{background:var(--l1);border:0.5px solid var(--l3);border-radius:20px;padding:2.5rem 2rem 2rem;margin-bottom:2rem;text-align:center;position:relative;overflow:hidden}
+.hero-deco{position:absolute;font-size:120px;line-height:1;pointer-events:none;opacity:.25}
+.hero-deco.a{top:-20px;left:-10px;color:var(--l3)}
+.hero-deco.b{bottom:-30px;right:-5px;color:var(--l3);transform:rotate(30deg)}
+.hero-eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--l5);margin-bottom:.6rem}
+.hero-title{font-family:'DM Serif Display',serif;font-size:2.6rem;color:var(--l7);line-height:1.1;margin-bottom:.5rem}
+.hero-title em{font-style:italic;color:var(--l5)}
+.hero-desc{font-size:13.5px;color:var(--l6);max-width:400px;margin:0 auto .75rem;line-height:1.6}
+.hero-pills{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+.hero-pill{background:var(--l2);color:var(--l7);font-size:11px;padding:4px 12px;border-radius:20px;border:0.5px solid var(--l3)}
+
+.nav{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.75rem;border-bottom:0.5px solid var(--l2);padding-bottom:.75rem}
+.ntab{padding:.45rem 1rem;border-radius:20px;font-size:12.5px;color:var(--l5);cursor:pointer;border:0.5px solid transparent;transition:all .18s;background:none;font-family:'DM Sans',sans-serif}
+.ntab:hover:not(.on){background:var(--l1);border-color:var(--l2)}
+.ntab.on{background:var(--l5);color:#fff;border-color:var(--l5)}
+
+.sec{display:none}.sec.on{display:block}
+
+.sl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--l4);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.sl::after{content:'';flex:1;height:0.5px;background:var(--l2)}
+
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:.75rem;margin-bottom:2rem}
+.pt{background:var(--l0);border:0.5px solid var(--l2);border-radius:14px;padding:1rem}
+.pt-ico{width:36px;height:36px;background:var(--l2);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:.65rem;color:var(--l6);font-size:18px}
+.pt h4{font-size:13px;font-weight:500;color:var(--l7);margin-bottom:3px}
+.pt p{font-size:12px;color:var(--l5);line-height:1.5}
+
+.rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem}
+.rc{border-radius:14px;overflow:hidden;border:0.5px solid var(--l2)}
+.rc-h{background:var(--l2);padding:.8rem 1rem;display:flex;align-items:center;gap:.5rem}
+.rc-badge{font-size:10px;letter-spacing:1px;padding:3px 10px;border-radius:20px;font-weight:500}
+.rc-badge.ion{background:var(--l5);color:#fff}
+.rc-badge.kov{background:var(--r4);color:#fff}
+.rc-title{font-size:13.5px;font-weight:500;color:var(--l7)}
+.rc-b{background:var(--l0);padding:1rem}
+.rs{display:flex;gap:.6rem;margin:.45rem 0;font-size:12.5px;color:var(--color-text-secondary);align-items:flex-start;line-height:1.4}
+.rn{width:20px;height:20px;border-radius:50%;background:var(--l2);color:var(--l6);font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.rc-eg{margin-top:.8rem;background:var(--l1);border-radius:8px;padding:.65rem .9rem;border-left:3px solid var(--l4);border-radius:0 8px 8px 0}
+.rc-eg-lbl{font-size:10px;color:var(--l5);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.rc-eg-v{font-family:'DM Serif Display',serif;font-size:14px;color:var(--l7);line-height:1.7}
+
+.pfx{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.pfx-item{background:var(--l1);border:0.5px solid var(--l2);border-radius:10px;padding:.5rem .9rem;text-align:center}
+.pfx-n{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--l5)}
+.pfx-w{font-size:11px;color:var(--l6);margin-top:1px}
+
+.flow{display:flex;flex-direction:column;gap:.4rem;margin-bottom:2rem}
+.fl{display:flex;gap:.75rem;align-items:center}
+.fl-n{width:30px;height:30px;border-radius:50%;background:var(--l4);color:#fff;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fl-box{flex:1;background:var(--l0);border:0.5px solid var(--l2);border-radius:8px;padding:.6rem 1rem;font-size:13px;color:var(--color-text-secondary)}
+.fl-box strong{color:var(--l7)}
+.fl-arr{padding-left:15px;color:var(--l3);font-size:12px}
+
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem;margin-bottom:2rem}
+.ex-card{background:var(--l0);border:0.5px solid var(--l2);border-radius:12px;padding:1rem;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.ex-card:hover{background:var(--l1);border-color:var(--l3)}
+.ex-card.revealed{background:var(--l1);border-color:var(--l4)}
+.ex-front{text-align:center}
+.ex-formula{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--l5)}
+.ex-type{font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+.ex-type.ion{color:var(--l4)}
+.ex-type.kov{color:var(--r4)}
+.ex-tap{font-size:10px;color:var(--l3);margin-top:.4rem}
+.ex-back{display:none;text-align:center}
+.ex-card.revealed .ex-front{display:none}
+.ex-card.revealed .ex-back{display:block}
+.ex-name{font-size:13px;font-weight:500;color:var(--l7);line-height:1.4}
+.ex-hint{font-size:11px;color:var(--l4);margin-top:4px}
+.ex-reset{font-size:10px;color:var(--l3);margin-top:.3rem}
+
+.worked{display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem}
+.ws{background:var(--l0);border:0.5px solid var(--l2);border-radius:12px;overflow:hidden}
+.ws-head{background:var(--l2);padding:.7rem 1rem;display:flex;align-items:center;gap:.75rem;cursor:pointer}
+.ws-f{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--l7)}
+.ws-q{font-size:13px;color:var(--l6)}
+.ws-arr{margin-left:auto;color:var(--l5);font-size:14px;transition:transform .2s}
+.ws-body{padding:1rem;display:none}
+.ws-body.open{display:block}
+.ws-row{display:flex;gap:.5rem;align-items:flex-start;margin:.35rem 0;font-size:12.5px;color:var(--color-text-secondary)}
+.ws-dot{width:6px;height:6px;border-radius:50%;background:var(--l4);flex-shrink:0;margin-top:5px}
+.ws-ans{margin-top:.75rem;background:var(--l1);border-radius:8px;padding:.65rem 1rem;font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--l7);text-align:center}
+
+.qwrap{background:var(--l0);border:0.5px solid var(--l2);border-radius:16px;padding:1.5rem}
+.qpbar{height:5px;background:var(--l2);border-radius:3px;margin-bottom:1.25rem;overflow:hidden}
+.qpfill{height:100%;background:var(--l4);border-radius:3px;transition:width .4s}
+.qmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--l5);margin-bottom:1.1rem}
+.qlbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--l4);margin-bottom:.4rem}
+.qf{font-family:'DM Serif Display',serif;font-size:2.6rem;color:var(--l7);margin-bottom:1.25rem}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.75rem}
+.qo{padding:.65rem 1rem;background:#fff;border:0.5px solid var(--l2);border-radius:8px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;transition:all .18s;text-align:left;font-family:'DM Sans',sans-serif;line-height:1.35}
+.qo:hover:not(.lk){background:var(--l1);border-color:var(--l4);color:var(--l7)}
+.qo.ok{background:var(--g1);border-color:var(--g4);color:var(--g6);font-weight:500}
+.qo.no{background:var(--e1);border-color:var(--e4);color:var(--e6)}
+.qo.lk{pointer-events:none}
+.qfb{font-size:13px;min-height:20px;margin-bottom:.6rem;font-style:italic;color:var(--l5)}
+.qnext{padding:.6rem 1.5rem;background:var(--l5);color:#fff;border:none;border-radius:8px;font-size:13px;cursor:pointer;display:none;font-family:'DM Sans',sans-serif;transition:opacity .2s}
+.qnext:hover{opacity:.85}
+.qdone{display:none;text-align:center;padding:1rem 0}
+.qsbig{font-family:'DM Serif Display',serif;font-size:3.2rem;color:var(--l7)}
+.qsmsg{font-size:13px;color:var(--l5);margin-top:.25rem;margin-bottom:1rem}
+.qretry{padding:.6rem 1.5rem;background:var(--l2);color:var(--l7);border:none;border-radius:8px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin-bottom:2rem}
+.fc{background:var(--l0);border:0.5px solid var(--l2);border-radius:14px;padding:1.1rem;border-top:3px solid var(--l3)}
+.fc-icon{font-size:20px;color:var(--l4);margin-bottom:.6rem}
+.fc-big{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--l7);margin-bottom:.3rem}
+.fc-desc{font-size:12.5px;color:var(--l6);line-height:1.55}
+.fc-hl{color:var(--l5);font-weight:500}
+</style>
+
+<h2 class="sr-only">The Naming Spell — materi lengkap tata nama senyawa kimia: poin penting, aturan, contoh interaktif, pembahasan, kuis, dan fakta menarik.</h2>
+
+<div class="W">
+
+<div class="hero">
+  <div class="hero-deco a">◆</div>
+  <div class="hero-deco b">◇</div>
+  <div class="hero-eyebrow">kimia sma · tata nama senyawa</div>
+  <div class="hero-title">The Naming <em>Spell</em></div>
+  <div class="hero-desc">Setiap senyawa punya nama. Pelajari cara membacanya — dan kamu bisa membaca bahasa kimia seluruh dunia.</div>
+  <div class="hero-pills">
+    <span class="hero-pill">senyawa ion</span>
+    <span class="hero-pill">senyawa kovalen</span>
+    <span class="hero-pill">awalan IUPAC</span>
+    <span class="hero-pill">kuis interaktif</span>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="ntab on" onclick="tab(this,'poin')">Poin Penting</button>
+  <button class="ntab" onclick="tab(this,'aturan')">Aturan Penamaan</button>
+  <button class="ntab" onclick="tab(this,'contoh')">Kartu Senyawa</button>
+  <button class="ntab" onclick="tab(this,'kerja')">Contoh Soal</button>
+  <button class="ntab" onclick="tab(this,'kuis')">Uji Pemahaman</button>
+  <button class="ntab" onclick="tab(this,'fakta')">Fakta Menarik</button>
+</div>
+
+<div id="sec-poin" class="sec on">
+  <div class="sl">mengapa penamaan senyawa itu penting</div>
+  <div class="pts">
+    <div class="pt"><div class="pt-ico"><i class="ti ti-atom" aria-hidden="true"></i></div><h4>Mengenal unsur penyusun</h4><p>Nama senyawa langsung memberi tahu unsur apa saja yang membentuknya.</p></div>
+    <div class="pt"><div class="pt-ico"><i class="ti ti-number" aria-hidden="true"></i></div><h4>Mengetahui jumlah atom</h4><p>Awalan seperti di-, tri-, tetra- menunjukkan berapa banyak atom setiap unsur.</p></div>
+    <div class="pt"><div class="pt-ico"><i class="ti ti-world" aria-hidden="true"></i></div><h4>Bahasa universal</h4><p>Aturan IUPAC digunakan ilmuwan di seluruh dunia agar tidak ada kebingungan nama.</p></div>
+    <div class="pt"><div class="pt-ico"><i class="ti ti-link" aria-hidden="true"></i></div><h4>Jenis ikatan</h4><p>Nama membantu kita mengenali apakah senyawa bersifat ionik atau kovalen.</p></div>
+    <div class="pt"><div class="pt-ico"><i class="ti ti-flask" aria-hidden="true"></i></div><h4>Komunikasi ilmiah</h4><p>Tanpa tata nama standar, para ilmuwan bisa salah paham saat menulis jurnal.</p></div>
+    <div class="pt"><div class="pt-ico"><i class="ti ti-shield-check" aria-hidden="true"></i></div><h4>Keselamatan lab</h4><p>Label kimia yang benar mencegah kecelakaan akibat tertukarnya bahan berbahaya.</p></div>
+  </div>
+
+  <div class="sl">dua jenis senyawa utama</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem">
+    <div style="background:var(--l1);border:0.5px solid var(--l2);border-radius:14px;padding:1.1rem">
+      <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--l5);margin-bottom:.5rem">senyawa ion</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--l7);margin-bottom:.5rem">Logam + Nonlogam</div>
+      <div style="font-size:12.5px;color:var(--l6);line-height:1.6">Terbentuk melalui transfer elektron. Logam melepas elektron, nonlogam menerimanya. Contoh: NaCl, MgO, KBr.</div>
+    </div>
+    <div style="background:var(--r2);border:0.5px solid var(--r2);border-radius:14px;padding:1.1rem">
+      <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--r6);margin-bottom:.5rem">senyawa kovalen</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--l7);margin-bottom:.5rem">Nonlogam + Nonlogam</div>
+      <div style="font-size:12.5px;color:var(--r6);line-height:1.6">Terbentuk melalui berbagi elektron. Menggunakan awalan angka dalam penamaan. Contoh: CO₂, SO₃, N₂O₅.</div>
+    </div>
+  </div>
+</div>
+
+<div id="sec-aturan" class="sec">
+  <div class="sl">aturan penamaan senyawa ion</div>
+  <div class="rule-grid" style="margin-bottom:2rem">
+    <div class="rc">
+      <div class="rc-h"><div class="rc-badge ion">ion</div><div class="rc-title">langkah penamaan</div></div>
+      <div class="rc-b">
+        <div class="rs"><div class="rn">1</div><span>Tulis nama <strong>logam</strong> apa adanya tanpa perubahan</span></div>
+        <div class="rs"><div class="rn">2</div><span>Ikuti dengan nama <strong>nonlogam</strong></span></div>
+        <div class="rs"><div class="rn">3</div><span>Ubah akhiran nonlogam menjadi <strong style="color:var(--l5)">-ida</strong></span></div>
+        <div class="rc-eg">
+          <div class="rc-eg-lbl">contoh</div>
+          <div class="rc-eg-v">Na<strong>Cl</strong> → natrium klor<strong style="color:var(--l5)">ida</strong></div>
+          <div class="rc-eg-v">Mg<strong>O</strong> → magnesium oks<strong style="color:var(--l5)">ida</strong></div>
+          <div class="rc-eg-v">K<strong>Br</strong> → kalium brom<strong style="color:var(--l5)">ida</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="rc">
+      <div class="rc-h"><div class="rc-badge ion">ion</div><div class="rc-title">tabel contoh</div></div>
+      <div class="rc-b">
+        <table style="width:100%;font-size:12.5px;border-collapse:collapse">
+          <tr style="border-bottom:0.5px solid var(--l2)"><td style="padding:.45rem .3rem;font-weight:500;color:var(--l7)">Rumus</td><td style="padding:.45rem .3rem;color:var(--l5)">Nama Senyawa</td></tr>
+          <tr style="border-bottom:0.5px solid var(--l2)"><td style="padding:.4rem .3rem;font-family:'DM Serif Display',serif;font-size:1rem;color:var(--l5)">NaCl</td><td style="padding:.4rem .3rem;color:var(--color-text-secondary)">Natrium klorida</td></tr>
+          <tr style="border-bottom:0.5px solid var(--l2)"><td style="padding:.4rem .3rem;font-family:'DM Serif Display',serif;font-size:1rem;color:var(--l5)">MgO</td><td style="padding:.4rem .3rem;color:var(--color-text-secondary)">Magnesium oksida</td></tr>
+          <tr style="border-bottom:0.5px solid var(--l2)"><td style="padding:.4rem .3rem;font-family:'DM Serif Display',serif;font-size:1rem;color:var(--l5)">KBr</td><td style="padding:.4rem .3rem;color:var(--color-text-secondary)">Kalium bromida</td></tr>
+          <tr><td style="padding:.4rem .3rem;font-family:'DM Serif Display',serif;font-size:1rem;color:var(--l5)">CaS</td><td style="padding:.4rem .3rem;color:var(--color-text-secondary)">Kalsium sulfida</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">aturan penamaan senyawa kovalen</div>
+  <div class="rule-grid" style="margin-bottom:1.5rem">
+    <div class="rc">
+      <div class="rc-h"><div class="rc-badge kov">kovalen</div><div class="rc-title">langkah penamaan</div></div>
+      <div class="rc-b">
+        <div class="rs"><div class="rn">1</div><span>Gunakan <strong>awalan</strong> jumlah atom di depan tiap unsur</span></div>
+        <div class="rs"><div class="rn">2</div><span>"Mono" pada unsur <strong>pertama</strong> biasanya dilewati</span></div>
+        <div class="rs"><div class="rn">3</div><span>Unsur kedua diberi akhiran <strong style="color:var(--r4)">-ida</strong></span></div>
+        <div class="rc-eg" style="border-left-color:var(--r4)">
+          <div class="rc-eg-lbl">contoh</div>
+          <div class="rc-eg-v">CO₂ → karbon <strong style="color:var(--r4)">di</strong>oksida</div>
+          <div class="rc-eg-v">N₂O₅ → <strong style="color:var(--r4)">di</strong>nitrogen <strong style="color:var(--r4)">penta</strong>oksida</div>
+        </div>
+      </div>
+    </div>
+    <div class="rc">
+      <div class="rc-h"><div class="rc-badge kov">kovalen</div><div class="rc-title">tabel contoh</div></div>
+      <div class="rc-b">
+        <table style="width:100%;font-size:12.5px;border-collapse:collapse">
+          <tr style="border-bottom:0.5px solid var(--l2)"><td style="padding:.45rem .3rem;font-weight:500;color:var(--l7)">Rumus</td><td style="padding:.45rem .3rem;color:var(--l5)">Nama Senyawa</td></tr>
+          <tr style="border-bottom:0.5px solid var(--l2)"><td style="padding:.4rem .3rem;font-family:'DM Serif Display',serif;font-size:1rem;color:var(--r4)">CO₂</td><td style="padding:.4rem .3rem;color:var(--color-text-secondary)">Karbon dioksida</td></tr>
+          <tr style="border-bottom:0.5px solid var(--l2)"><td style="padding:.4rem .3rem;font-family:'DM Serif Display',serif;font-size:1rem;color:var(--r4)">SO₃</td><td style="padding:.4rem .3rem;color:var(--color-text-secondary)">Sulfur trioksida</td></tr>
+          <tr style="border-bottom:0.5px solid var(--l2)"><td style="padding:.4rem .3rem;font-family:'DM Serif Display',serif;font-size:1rem;color:var(--r4)">N₂O₅</td><td style="padding:.4rem .3rem;color:var(--color-text-secondary)">Dinitrogen pentaoksida</td></tr>
+          <tr><td style="padding:.4rem .3rem;font-family:'DM Serif Display',serif;font-size:1rem;color:var(--r4)">PCl₃</td><td style="padding:.4rem .3rem;color:var(--color-text-secondary)">Fosfor triklorida</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">tabel awalan jumlah atom</div>
+  <div class="pfx">
+    <div class="pfx-item"><div class="pfx-n">1</div><div class="pfx-w">mono</div></div>
+    <div class="pfx-item"><div class="pfx-n">2</div><div class="pfx-w">di</div></div>
+    <div class="pfx-item"><div class="pfx-n">3</div><div class="pfx-w">tri</div></div>
+    <div class="pfx-item"><div class="pfx-n">4</div><div class="pfx-w">tetra</div></div>
+    <div class="pfx-item"><div class="pfx-n">5</div><div class="pfx-w">penta</div></div>
+    <div class="pfx-item"><div class="pfx-n">6</div><div class="pfx-w">heksa</div></div>
+    <div class="pfx-item"><div class="pfx-n">7</div><div class="pfx-w">hepta</div></div>
+    <div class="pfx-item"><div class="pfx-n">8</div><div class="pfx-w">okta</div></div>
+  </div>
+</div>
+
+<div id="sec-contoh" class="sec">
+  <div class="sl">ketuk kartu untuk lihat namanya</div>
+  <div class="ex-grid" id="card-grid"></div>
+  <button onclick="resetCards()" style="margin-top:.5rem;padding:.5rem 1.2rem;background:var(--l1);border:0.5px solid var(--l2);border-radius:8px;font-size:12px;color:var(--l6);cursor:pointer;font-family:'DM Sans',sans-serif">reset semua kartu</button>
+</div>
+
+<div id="sec-kerja" class="sec">
+  <div class="sl">klik soal untuk lihat pembahasan</div>
+  <div class="worked" id="worked-list"></div>
+</div>
+
+<div id="sec-kuis" class="sec">
+  <div class="qwrap">
+    <div class="qpbar"><div class="qpfill" id="qpf" style="width:0%"></div></div>
+    <div class="qmeta"><span id="qnum">soal 1 dari 10</span><span>skor: <strong id="qsc">0</strong></span></div>
+    <div id="qmain">
+      <div class="qlbl">nama senyawa ini adalah...</div>
+      <div class="qf" id="qfml"></div>
+      <div class="qopts" id="qops"></div>
+      <div class="qfb" id="qfb"></div>
+      <button class="qnext" id="qnxt" onclick="nextQ()">soal berikutnya →</button>
+    </div>
+    <div class="qdone" id="qdone">
+      <div class="qsbig" id="qsbig"></div>
+      <div class="qsmsg" id="qsmsg"></div>
+      <button class="qretry" onclick="startQ()">coba lagi</button>
+    </div>
+  </div>
+</div>
+
+<div id="sec-fakta" class="sec">
+  <div class="sl">fakta-fakta menarik tentang senyawa kimia</div>
+  <div class="facts">
+    <div class="fc">
+      <div class="fc-icon"><i class="ti ti-droplet" aria-hidden="true"></i></div>
+      <div class="fc-big">H₂O</div>
+      <div class="fc-desc">Air yang kamu minum setiap hari secara ilmiah bernama <span class="fc-hl">dihidrogen monoksida</span>. Terdengar seperti bahan kimia berbahaya, padahal itu air biasa!</div>
+    </div>
+    <div class="fc">
+      <div class="fc-icon"><i class="ti ti-salt" aria-hidden="true"></i></div>
+      <div class="fc-big">NaCl</div>
+      <div class="fc-desc">Garam dapur terdiri dari <span class="fc-hl">natrium</span> (logam reaktif yang meledak di air) dan <span class="fc-hl">klorin</span> (gas beracun). Bersatu, mereka jadi bumbu masak.</div>
+    </div>
+    <div class="fc">
+      <div class="fc-icon"><i class="ti ti-brand-firefox" aria-hidden="true"></i></div>
+      <div class="fc-big">Fe₂O₃</div>
+      <div class="fc-desc">Karat pada besi adalah <span class="fc-hl">besi(III) oksida</span>. Terbentuk saat besi bereaksi dengan oksigen dan air secara perlahan selama bertahun-tahun.</div>
+    </div>
+    <div class="fc">
+      <div class="fc-icon"><i class="ti ti-world" aria-hidden="true"></i></div>
+      <div class="fc-big">IUPAC</div>
+      <div class="fc-desc">Sistem penamaan senyawa disepakati oleh <span class="fc-hl">IUPAC</span> sejak 1919 agar semua ilmuwan di dunia menggunakan nama yang sama persis untuk zat yang sama.</div>
+    </div>
+    <div class="fc">
+      <div class="fc-icon"><i class="ti ti-mood-smile" aria-hidden="true"></i></div>
+      <div class="fc-big">CO₂</div>
+      <div class="fc-desc">Gas yang kamu hembuskan saat bernapas adalah <span class="fc-hl">karbon dioksida</span>. Tanaman menyerapnya untuk fotosintesis dan mengubahnya menjadi oksigen.</div>
+    </div>
+    <div class="fc">
+      <div class="fc-icon"><i class="ti ti-diamond" aria-hidden="true"></i></div>
+      <div class="fc-big">SiO₂</div>
+      <div class="fc-desc">Pasir pantai sebagian besar terdiri dari <span class="fc-hl">silikon dioksida</span>. Bahan yang sama digunakan untuk membuat kaca dan chip komputer.</div>
+    </div>
+  </div>
+
+  <div class="sl">persamaan akhiran -ida</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin-bottom:2rem">
+    <div style="background:var(--l1);border:0.5px solid var(--l2);border-radius:10px;padding:.75rem;text-align:center"><div style="font-size:13px;font-weight:500;color:var(--l7)">fluor</div><div style="font-size:12px;color:var(--l5);margin-top:2px">→ fluorida</div></div>
+    <div style="background:var(--l1);border:0.5px solid var(--l2);border-radius:10px;padding:.75rem;text-align:center"><div style="font-size:13px;font-weight:500;color:var(--l7)">klor</div><div style="font-size:12px;color:var(--l5);margin-top:2px">→ klorida</div></div>
+    <div style="background:var(--l1);border:0.5px solid var(--l2);border-radius:10px;padding:.75rem;text-align:center"><div style="font-size:13px;font-weight:500;color:var(--l7)">brom</div><div style="font-size:12px;color:var(--l5);margin-top:2px">→ bromida</div></div>
+    <div style="background:var(--l1);border:0.5px solid var(--l2);border-radius:10px;padding:.75rem;text-align:center"><div style="font-size:13px;font-weight:500;color:var(--l7)">iod</div><div style="font-size:12px;color:var(--l5);margin-top:2px">→ iodida</div></div>
+    <div style="background:var(--l1);border:0.5px solid var(--l2);border-radius:10px;padding:.75rem;text-align:center"><div style="font-size:13px;font-weight:500;color:var(--l7)">oksigen</div><div style="font-size:12px;color:var(--l5);margin-top:2px">→ oksida</div></div>
+    <div style="background:var(--l1);border:0.5px solid var(--l2);border-radius:10px;padding:.75rem;text-align:center"><div style="font-size:13px;font-weight:500;color:var(--l7)">sulfur</div><div style="font-size:12px;color:var(--l5);margin-top:2px">→ sulfida</div></div>
+    <div style="background:var(--l1);border:0.5px solid var(--l2);border-radius:10px;padding:.75rem;text-align:center"><div style="font-size:13px;font-weight:500;color:var(--l7)">nitrogen</div><div style="font-size:12px;color:var(--l5);margin-top:2px">→ nitrida</div></div>
+    <div style="background:var(--l1);border:0.5px solid var(--l2);border-radius:10px;padding:.75rem;text-align:center"><div style="font-size:13px;font-weight:500;color:var(--l7)">fosfor</div><div style="font-size:12px;color:var(--l5);margin-top:2px">→ fosfida</div></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const CARDS=[
+  {f:'NaCl',n:'Natrium klorida',t:'ion'},
+  {f:'MgO',n:'Magnesium oksida',t:'ion'},
+  {f:'KBr',n:'Kalium bromida',t:'ion'},
+  {f:'CaS',n:'Kalsium sulfida',t:'ion'},
+  {f:'Al₂O₃',n:'Aluminium oksida',t:'ion'},
+  {f:'CaO',n:'Kalsium oksida',t:'ion'},
+  {f:'CO₂',n:'Karbon dioksida',t:'kov'},
+  {f:'SO₃',n:'Sulfur trioksida',t:'kov'},
+  {f:'N₂O₅',n:'Dinitrogen pentaoksida',t:'kov'},
+  {f:'PCl₃',n:'Fosfor triklorida',t:'kov'},
+  {f:'H₂O',n:'Dihidrogen monoksida',t:'kov'},
+  {f:'CO',n:'Karbon monoksida',t:'kov'},
+  {f:'CCl₄',n:'Karbon tetraklorida',t:'kov'},
+  {f:'SiO₂',n:'Silikon dioksida',t:'kov'},
+  {f:'NO₂',n:'Nitrogen dioksida',t:'kov'},
+  {f:'ZnO',n:'Seng oksida',t:'ion'},
+];
+
+const WORKED=[
+  {f:'SO₃',steps:['S = sulfur (nonlogam)','O₃ = tiga atom oksigen','tiga = tri → trioksida','unsur pertama: sulfur (tidak perlu awalan)'],ans:'Sulfur trioksida'},
+  {f:'N₂O₅',steps:['N₂ = dua nitrogen → dinitrogen','O₅ = lima oksigen → pentaoksida','gabungkan keduanya'],ans:'Dinitrogen pentaoksida'},
+  {f:'MgCl₂',steps:['Mg = magnesium (logam)','Cl = klor → klorida (akhiran -ida)','senyawa ion: tulis logam dulu','jumlah atom tidak perlu awalan untuk ion'],ans:'Magnesium klorida'},
+  {f:'PCl₅',steps:['P = fosfor (nonlogam)','Cl₅ = lima klorin → pentaklorida','fosfor satu atom, "mono" dilewati'],ans:'Fosfor pentaklorida'},
+  {f:'Fe₂O₃',steps:['Fe = besi (logam)','O = oksigen → oksida','senyawa ion, tidak pakai awalan angka'],ans:'Besi(III) oksida'},
+  {f:'CCl₄',steps:['C = karbon (nonlogam)','Cl₄ = empat klorin → tetraklorida','karbon satu atom, "mono" dilewati'],ans:'Karbon tetraklorida'},
+];
+
+const QUIZ=[
+  {f:'NaCl',a:'Natrium klorida',w:['Natrium oksida','Kalsium klorida','Natrium klorida(II)']},
+  {f:'CO₂',a:'Karbon dioksida',w:['Karbon monoksida','Karbon trioksida','Dikarbon oksida']},
+  {f:'SO₃',a:'Sulfur trioksida',w:['Sulfur dioksida','Trisulfur oksida','Sulfur oksida']},
+  {f:'N₂O₅',a:'Dinitrogen pentaoksida',w:['Nitrogen pentaoksida','Dinitrogen oksida','Nitrogen oksida']},
+  {f:'MgO',a:'Magnesium oksida',w:['Mangan oksida','Magnesium klorida','Magnesium sulfida']},
+  {f:'KBr',a:'Kalium bromida',w:['Kalium klorida','Kalsium bromida','Kalium oksida']},
+  {f:'H₂O',a:'Dihidrogen monoksida',w:['Hidrogen oksida','Dihidrogen oksida','Hidrogen monoksida']},
+  {f:'PCl₃',a:'Fosfor triklorida',w:['Fosfor diklorida','Trifosfor klorida','Fosforus klorida']},
+  {f:'CCl₄',a:'Karbon tetraklorida',w:['Karbon triklorida','Tetrakarbon klorida','Karbon klorida']},
+  {f:'Al₂O₃',a:'Aluminium oksida',w:['Dialuminium trioksida','Aluminium trioksida','Aluminium dioksida']},
+];
+
+function tab(btn,id){
+  document.querySelectorAll('.ntab').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('sec-'+id).classList.add('on');
+  if(id==='kuis'&&!qStarted)startQ();
+}
+
+(function buildCards(){
+  const g=document.getElementById('card-grid');
+  g.innerHTML=CARDS.map((c,i)=>`
+  <div class="ex-card" id="ec${i}" onclick="flipCard(${i})">
+    <div class="ex-front">
+      <div class="ex-formula">${c.f}</div>
+      <div class="ex-type ${c.t}">${c.t==='ion'?'senyawa ion':'senyawa kovalen'}</div>
+      <div class="ex-tap">ketuk untuk reveal</div>
+    </div>
+    <div class="ex-back">
+      <div class="ex-name">${c.n}</div>
+      <div class="ex-hint">${c.t==='ion'?'ion':'kovalen'}</div>
+      <div class="ex-reset">ketuk untuk balik</div>
+    </div>
+  </div>`).join('');
+})();
+
+function flipCard(i){
+  document.getElementById('ec'+i).classList.toggle('revealed');
+}
+function resetCards(){
+  document.querySelectorAll('.ex-card').forEach(c=>c.classList.remove('revealed'));
+}
+
+(function buildWorked(){
+  const el=document.getElementById('worked-list');
+  el.innerHTML=WORKED.map((w,i)=>`
+  <div class="ws">
+    <div class="ws-head" onclick="toggleWs(${i})">
+      <div class="ws-f">${w.f}</div>
+      <div class="ws-q">nama senyawa ini?</div>
+      <div class="ws-arr" id="warr${i}"><i class="ti ti-chevron-down" aria-hidden="true"></i></div>
+    </div>
+    <div class="ws-body" id="wb${i}">
+      ${w.steps.map(s=>`<div class="ws-row"><div class="ws-dot"></div><span style="font-size:13px;color:var(--color-text-secondary)">${s}</span></div>`).join('')}
+      <div class="ws-ans">${w.f} = ${w.ans}</div>
+    </div>
+  </div>`).join('');
+})();
+
+function toggleWs(i){
+  const b=document.getElementById('wb'+i);
+  const a=document.getElementById('warr'+i);
+  const open=b.classList.toggle('open');
+  a.style.transform=open?'rotate(180deg)':'rotate(0)';
+}
+
+let qPool=[],qCur=null,qScore=0,qAsked=0,qTotal=10,qStarted=false;
+function shufl(a){return[...a].sort(()=>Math.random()-.5)}
+
+function startQ(){
+  qStarted=true;
+  qPool=shufl(QUIZ).slice(0,qTotal);
+  qScore=0;qAsked=0;qCur=null;
+  document.getElementById('qdone').style.display='none';
+  document.getElementById('qmain').style.display='block';
+  nextQ();
+}
+
+function nextQ(){
+  document.getElementById('qnxt').style.display='none';
+  document.getElementById('qfb').textContent='';
+  if(qAsked>=qTotal){endQ();return}
+  qCur=qPool[qAsked];qAsked++;
+  document.getElementById('qfml').textContent=qCur.f;
+  document.getElementById('qnum').textContent='soal '+qAsked+' dari '+qTotal;
+  document.getElementById('qpf').style.width=Math.round((qAsked-1)/qTotal*100)+'%';
+  const opts=shufl([qCur.a,...qCur.w]);
+  document.getElementById('qops').innerHTML=opts.map(o=>`<button class="qo" onclick="checkQ(this,'${o.replace(/'/g,"&#39;")}')">${o}</button>`).join('');
+}
+
+function checkQ(btn,ans){
+  const ok=ans===qCur.a;
+  if(ok)qScore++;
+  document.querySelectorAll('.qo').forEach(b=>{
+    b.classList.add('lk');
+    if(b.textContent===qCur.a)b.classList.add('ok');
+    else if(b===btn&&!ok)b.classList.add('no');
+  });
+  const fb=document.getElementById('qfb');
+  if(ok){fb.textContent='Benar! Kamu hebat.';fb.style.color='var(--g6)';}
+  else{fb.textContent='Kurang tepat. Jawaban: '+qCur.a;fb.style.color='var(--e6)';}
+  document.getElementById('qsc').textContent=qScore;
+  document.getElementById('qnxt').style.display='inline-block';
+  if(qAsked>=qTotal)document.getElementById('qnxt').textContent='lihat hasil →';
+}
+
+function endQ(){
+  document.getElementById('qpf').style.width='100%';
+  document.getElementById('qmain').style.display='none';
+  document.getElementById('qdone').style.display='block';
+  document.getElementById('qsbig').textContent=qScore+' / '+qTotal;
+  const p=qScore/qTotal;
+  const m=p>=.9?'Luar biasa! Kamu menguasai tata nama senyawa.':p>=.7?'Bagus! Sedikit lagi sempurna.':p>=.5?'Lumayan! Terus berlatih ya.':'Jangan menyerah, coba lagi!';
+  document.getElementById('qsmsg').textContent=m;
+}
+</script>
